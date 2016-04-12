@@ -11,7 +11,7 @@ This example adds the `Host` header to the health check executed by HAProxy:
   "id":"app",
   "labels":{
     "HAPROXY_GROUP":"external",
-    "HAPROXY_0_BACKEND_HTTP_OPTIONS":"option  httpchk GET {healthCheckPath} HTTP/1.1\\r\\nHost: www\n  timeout check {healthCheckTimeoutSeconds}s\n"
+    "HAPROXY_0_BACKEND_HTTP_OPTIONS":"option  httpchk GET {healthCheckPath} HTTP/1.1\\r\\nHost: www\n  timeout check {healthCheckTimeoutSeconds}s"
   }
 }
 ```
