@@ -45,3 +45,14 @@ Unless you tell HAProxy to look for the `X-Forwarded-Proto` header, the request 
 ```
 
 This configuration instructs marathon-lb to generate a backend rule that looks for the `X-Forwarded-Proto` header or a regular TLS connection and redirect if neither are specified.
+
+### Enabling TLS v1.0
+
+TLS v1.0 is deprecated, and no longer supported by the default MLB config. If you require TLS v1.0 support, you must supply a custom template for `HAPROXY_HEAD`. To do this, add a template URI to your MLB app definition like this:
+
+```json
+  {
+    "id":"/marathon-lb",
+    "uris":["https://downloads.mesosphere.com/marathon/marathon-lb/templates-with-tls-10.tgz"]
+  }
+```
