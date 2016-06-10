@@ -56,3 +56,17 @@ TLS v1.0 is deprecated, and no longer supported by the default MLB config. If yo
     "uris":["https://downloads.mesosphere.com/marathon/marathon-lb/templates-with-tls-10.tgz"]
   }
 ```
+
+### Disable Binding to Service Ports
+
+If you do not want MLB to listen on service ports, you may disable the frontend definitions:
+
+```json
+  {
+    "labels": {
+      "HAPROXY_GROUP": "external",
+      "HAPROXY_0_FRONTEND_HEAD": "",
+      "HAPROXY_0_FRONTEND_BACKEND_GLUE": ""
+    }
+  }
+```
