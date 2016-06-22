@@ -70,3 +70,19 @@ If you do not want MLB to listen on service ports, you may disable the frontend 
     }
   }
 ```
+
+### Wildcard vhosts resolution
+
+If you want all subdomains for a given domain to resolve to a particular backend (for HTTP and HTTPS), use the following labels. Note that there is a period `.` required before the `{hostname}` in the `HAPROXY_0_HTTPS_FRONTEND_ACL` label.
+
+```json
+{
+  "labels": {
+    "HAPROXY_0_BACKEND_WEIGHT": "-1",
+    "HAPROXY_GROUP": "external",
+    "HAPROXY_0_HTTP_FRONTEND_ACL": "  acl host_{cleanedUpHostname} hdr_end(host) -i {hostname}\n  use_backend {backend} if host_{cleanedUpHostname}",
+    "HAPROXY_0_HTTPS_FRONTEND_ACL": "  use_backend {backend} if {{ ssl_fc_sni -m end .{hostname} }}",
+    "HAPROXY_0_VHOST": "example.com"
+  }
+}
+```
