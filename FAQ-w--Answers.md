@@ -4,7 +4,7 @@ Yes, of course! Most of the examples and documentation only show examples with D
 
 ```json
 {
-  "id": "/http-derpython",
+  "id": "/http-derp-pants-python",
   "cmd": "python -m http.server $PORT0",
   "cpus": 0.1,
   "mem": 32,
