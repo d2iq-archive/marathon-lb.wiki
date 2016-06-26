@@ -8,17 +8,12 @@ Yes, of course! Most of the examples and documentation only show examples with D
   "cmd": "python -m http.server $PORT0",
   "cpus": 0.1,
   "mem": 32,
-  "disk": 0,
   "instances": 2,
   "container": {
     "type": "DOCKER",
-    "volumes": [],
     "docker": {
       "image": "python:3",
-      "network": "HOST",
-      "privileged": false,
-      "parameters": [],
-      "forcePullImage": false
+      "network": "HOST"
     }
   },
   "healthChecks": [
@@ -29,8 +24,7 @@ Yes, of course! Most of the examples and documentation only show examples with D
       "gracePeriodSeconds": 30,
       "intervalSeconds": 6,
       "timeoutSeconds": 2,
-      "maxConsecutiveFailures": 3,
-      "ignoreHttp1xx": false
+      "maxConsecutiveFailures": 3
     }
   ],
   "labels": {
@@ -39,8 +33,7 @@ Yes, of course! Most of the examples and documentation only show examples with D
   "portDefinitions": [
     {
       "port": 10010,
-      "protocol": "tcp",
-      "labels": {}
+      "protocol": "tcp"
     }
   ]
 }
