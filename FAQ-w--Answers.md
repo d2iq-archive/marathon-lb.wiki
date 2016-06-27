@@ -40,3 +40,7 @@ Yes, of course! Most of the examples and documentation only show examples with D
 ```
 
 For more details on port handling in Marathon, [check the Marathon documentation](https://mesosphere.github.io/marathon/docs/ports.html).
+
+### Can I use MLB with HTTP/2?
+
+Yes, but it will break certain features due to how the current implementations work. [Here is a demo of using MLB with nginx and HTTP/2](https://github.com/brndnmtthws/mlb-nginx-http2).
