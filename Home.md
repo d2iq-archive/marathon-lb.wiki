@@ -89,7 +89,7 @@ If you want all subdomains for a given domain to resolve to a particular backend
 
 ### Enabling HAProxy logging
 
-HAProxy uses socket based logging, and it's configured (by default) to log to `/dev/log`. To use HAProxy's logging, you must mount `/dev/log` into the container and enable logging for any backends or frontends you want to log. First, mount the volume into your `/marathon-lb` app:
+HAProxy uses socket based logging, and it's configured by default to log to `/dev/log`. To use HAProxy's logging, you must mount `/dev/log` into the container and enable logging for any backends or frontends you want to log. Afterward, you can examine the logs with `journalctl`. First, mount the volume into your `/marathon-lb` app:
 
 ```json
 {
