@@ -86,3 +86,95 @@ If you want all subdomains for a given domain to resolve to a particular backend
   }
 }
 ```
+
+### Enabling HAProxy logging
+
+HAProxy uses socket based logging, and it's configured (by default) to log to `/dev/log`. To use HAProxy's logging, you must mount `/dev/log` into the container and enable logging for any backends or frontends you want to log. First, mount the volume into your `/marathon-lb` app:
+
+```json
+{
+  "id": "/marathon-lb",
+  "container": {
+    "type": "DOCKER",
+    "volumes": [
+      {
+        "containerPath": "/dev/log",
+        "hostPath": "/dev/log",
+        "mode": "RW"
+      }
+    ],
+    "docker": {
+      "image": "mesosphere/marathon-lb:latest",
+      "network": "HOST",
+      "privileged": true,
+      "parameters": [],
+      "forcePullImage": true
+    }
+  }
+}
+```
+
+Now, we'll set `option httplog` on one backend to enable logging. In this example, I'm using my personal website:
+
+```json
+{
+  "id": "/my-crappy-website",
+  "cmd": null,
+  "cpus": 0.5,
+  "mem": 64,
+  "disk": 0,
+  "instances": 2,
+  "container": {
+    "type": "DOCKER",
+    "volumes": [],
+    "docker": {
+      "image": "brndnmtthws/my-crappy-website",
+      "network": "BRIDGE",
+      "portMappings": [
+        {
+          "containerPort": 80,
+          "hostPort": 0,
+          "servicePort": 10012,
+          "protocol": "tcp",
+          "labels": {}
+        }
+      ],
+      "privileged": false,
+      "parameters": [],
+      "forcePullImage": true
+    }
+  },
+  "healthChecks": [
+    {
+      "path": "/",
+      "protocol": "HTTP",
+      "portIndex": 0,
+      "gracePeriodSeconds": 10,
+      "intervalSeconds": 15,
+      "timeoutSeconds": 2,
+      "maxConsecutiveFailures": 3,
+      "ignoreHttp1xx": false
+    }
+  ],
+  "labels": {
+    "HAPROXY_0_USE_HSTS": "true",
+    "HAPROXY_0_REDIRECT_TO_HTTPS": "true",
+    "HAPROXY_GROUP": "external",
+    "HAPROXY_0_BACKEND_HTTP_OPTIONS": "  option httplog\n  option forwardfor\n  http-request set-header X-Forwarded-Port %[dst_port]\n  http-request add-header X-Forwarded-Proto https if { ssl_fc }\n",
+    "HAPROXY_0_VHOST": "diddyinc.com,www.diddyinc.com"
+  },
+  "portDefinitions": [
+    {
+      "port": 10012,
+      "protocol": "tcp",
+      "labels": {}
+    }
+  ]
+}
+```
+
+Now, if you SSH into any public slave, you can view the logs using `journalctl`:
+
+```console
+# journalctl -f -l SYSLOG_IDENTIFIER=haproxy
+```
