@@ -173,6 +173,8 @@ Now, we'll set `option httplog` on one backend to enable logging. In this exampl
 }
 ```
 
+_Note:_ Enabling the `httplog` option will only affect the backend for the service port. To enable it for ports 80 and 443, you must modify the global HAProxy template.
+
 Now, if you SSH into any public slave, you can view the logs using `journalctl`:
 
 ```console
