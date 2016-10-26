@@ -180,3 +180,21 @@ Now, if you SSH into any public slave, you can view the logs using `journalctl`:
 ```console
 # journalctl -f -l SYSLOG_IDENTIFIER=haproxy
 ```
+
+### Custom HAProxy error response
+
+You may specify a custom HAProxy error response by overriding the default `errorfile` directive. For example, you could return a redirect to a different backend in the event that no backends are available. To do this, add a template URI to your MLB app definition like this:
+
+```json
+  {
+    "id":"/marathon-lb",
+    "uris":["https://downloads.mesosphere.com/marathon/marathon-lb/templates-custom-500-response.tar.gz"]
+  }
+```
+
+The example above simply returns a custom 503 page, but you could instead return a redirect (by updating the `templates/500.http` file within the archive), like this:
+
+```
+HTTP/1.1 302 Found
+Location: http://my-redirect-handler.computers.com/
+```
