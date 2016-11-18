@@ -73,7 +73,7 @@ If you do not want MLB to listen on service ports, you may disable the frontend 
 
 ### Wildcard vhosts resolution
 
-If you want all subdomains for a given domain to resolve to a particular backend (for HTTP and HTTPS), use the following labels. Note that there is a period `.` required before the `{hostname}` in the `HAPROXY_0_HTTPS_FRONTEND_ACL` label.
+If you want all subdomains for a given domain to resolve to a particular backend (for HTTP and HTTPS), use the following labels. Note that there is a period `.` required before the `{hostname}` in the `HAPROXY_0_HTTPS_FRONTEND_ACL` label. *Note*: be sure to disable the ghost map option by removing the `--haproxy-map` argument if required.
 
 ```json
 {
