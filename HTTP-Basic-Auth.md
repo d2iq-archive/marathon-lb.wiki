@@ -7,7 +7,7 @@ add an extra label : `HAPROXY_0_AUTH=My auth realm:username:$1$Xy3nnCCX$l16GhJiq
 
 Currently implemented for http and https, with path support
 
-### Receipes
+### Recipes
 
 #### add a second username / password pair
 overwrite `USERLIST_HEAD` with an extra label
