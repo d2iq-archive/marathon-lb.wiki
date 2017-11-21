@@ -57,6 +57,11 @@ TLS v1.0 is deprecated, and no longer supported by the default MLB config. If yo
   }
 ```
 
+In order for this to work, you must be using a version of Marathon-LB based on `debian:stretch` or below.  Marathon-LB based on `debian:buster` does not OS-level support for TLSv1.0 or TLSv1.1.  Specifically, these versions of Marathon-LB do NOT support TLSv1.0/TLSv1.1:
+
+* 1.8.1
+* 1.11.1
+
 ### Disable Binding to Service Ports
 
 If you do not want MLB to listen on service ports, you may disable the frontend definitions:
