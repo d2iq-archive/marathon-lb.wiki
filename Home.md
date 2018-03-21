@@ -205,3 +205,84 @@ The example above simply returns a custom 503 page, but you could instead return
 HTTP/1.1 302 Found
 Location: http://my-redirect-handler.computers.com/
 ```
+
+
+## Templates
+
+_(Pulled from https://docs.mesosphere.com/1.8/usage/service-discovery/marathon-lb/advanced/)_
+
+Marathon-LB has a templating feature for specifying custom HAProxy configuration parameters. Templates can be set either globally (for all apps), or on a per-app basis using labels. Let’s demonstrate an example of how to specify our own global template. Here’s the template we’ll use:
+
+### Global Template
+
+To specify a global template:
+
+1.  On your local machine, create a file called `HAPROXY_HEAD` in a directory called `templates` with the contents below:
+
+        global
+          daemon
+          log /dev/log local0
+          log /dev/log local1 notice
+          maxconn 4096
+          tune.ssl.default-dh-param 2048
+        defaults
+          log global
+          retries 3
+          maxconn 3000
+          timeout connect 5s
+          timeout client 30s
+          timeout server 30s
+          option redispatch
+        listen stats
+          bind 0.0.0.0:9090
+          balance mode http
+          stats enable monitor-uri /_haproxy_health_check
+    In the code above, the following items have changed from the default: `maxconn`, `timeout client`, and `timeout server`.
+
+2.  Tar or zip the file. Here's an example of how to do this:
+
+```bash
+#!/bin/bash
+
+mkdir -p templates
+cat >templates/HAPROXY_HEAD <<EOL
+global
+  daemon
+  log /dev/log local0
+  log /dev/log local1 notice
+  maxconn 4096
+  tune.ssl.default-dh-param 2048
+defaults
+  log               global
+  retries           3
+  maxconn           3000
+  timeout connect   5s
+  timeout client    30s
+  timeout server    30s
+  option            redispatch
+listen stats
+  bind 0.0.0.0:9090
+  balance
+  mode http
+  stats enable
+  monitor-uri /_haproxy_health_check
+EOL
+
+tar czf templates.tgz templates/
+```
+
+Take the file you created (`templates.tgz` if you use the script), and make it available from an HTTP server. If you’d like to use the sample one, use this URI: <https://downloads.mesosphere.com/marathon/marathon-lb/templates.tgz>
+
+3.  Augment the Marathon-LB config by saving the following JSON in a file called `options.json`:
+
+        {
+          "marathon-lb": {
+            "template-url":"https://downloads.mesosphere.com/marathon/marathon-lb/templates.tgz"
+          }
+        }
+
+4.  Launch the new Marathon-LB:
+
+        dcos package install --options=options.json marathon-lb
+
+    Your customized Marathon-LB HAProxy instance will now be running with the new template. [A full list of the templates available can be found here][2].
