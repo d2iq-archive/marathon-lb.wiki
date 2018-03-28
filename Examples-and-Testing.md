@@ -253,25 +253,11 @@ Docker - Bridge mode
   "id": "/nginx-docker-bridge",
   "cmd": "echo 'nginx-docker-bridge' > /usr/share/nginx/html/index.html; nginx -g 'daemon off;'",
   "container": {
-    "portMappings": [
-      {
-        "containerPort": 80,
-        "hostPort": 0,
-        "protocol": "tcp"
-      }
-    ],
     "type": "DOCKER",
     "volumes": [],
     "docker": {
       "image": "nginx",
-      "network": "BRIDGE",
-      "portMappings": [
-        {
-          "containerPort": 80,
-          "hostPort": 0,
-          "protocol": "tcp"
-        }
-      ]
+      "network": "BRIDGE"
     }
   },
   "cpus": 0.1,
@@ -283,7 +269,18 @@ Docker - Bridge mode
     "HAPROXY_GROUP": "external",
     "HAPROXY_0_PORT": "10100",
     "HAPROXY_0_VHOST": "nginx-docker-bridge.test"
-  }
+  },
+  "portDefinitions": [
+    {
+      "name": "80",
+      "protocol": "tcp",
+      "port": 0
+    }
+  ],
+  "networks": [],
+  "healthChecks": [],
+  "fetch": [],
+  "constraints": []
 }
 ```
 
