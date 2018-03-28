@@ -257,7 +257,7 @@ Docker - Bridge mode
       {
         "containerPort": 80,
         "hostPort": 0,
-        "protocol": "tcp",
+        "protocol": "tcp"
       }
     ],
     "type": "DOCKER",
