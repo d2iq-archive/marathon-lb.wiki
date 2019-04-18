@@ -1,4 +1,4 @@
-## Upgrading to websockets
+# Upgrading to websockets
 
 **NOTE** In marathon-lb 1.12.x it is necessary to also override `HAPROXY_0_HTTP_BACKEND_REVPROXY_GLUE` as follows:
 
