@@ -1,5 +1,16 @@
 ## Upgrading to websockets
 
+**NOTE** In marathon-lb 1.12.x it is necessary to also override `HAPROXY_0_HTTP_BACKEND_REVPROXY_GLUE` as follows:
+
+```json
+"HAPROXY_0_HTTP_BACKEND_REVPROXY_GLUE": "  acl hdr_location res.hdr(Location) -m found\n  rspirep \"^Location: (https?://{hostname}(:[0-9]+)?)?(/.*)\" \"Location:\\ {rootpath}\\3\" if hdr_location\n"
+```
+
+This has been fixed in [96b045f0](https://github.com/mesosphere/marathon-lb/commit/96b045f0fcc511781c75f079efcee76aadedd49f) and will be included in the next release.
+
+
+***
+
 In order to upgrade the connection to a websocket, modify the `HAPROXY_0_HTTP_FRONTEND_ACL` label adding and acl and having it use that backend (`\\n  acl is_websocket hdr(Upgrade) -i WebSocket\\n  use_backend {backend} if is_websocket`):
 
 ```json
