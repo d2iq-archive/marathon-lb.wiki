@@ -75,7 +75,7 @@ MIIEqDCCApACCQDEXZy+k9EJ3TANBgkqhkiG9w0BAQsFADAWMRQwEgYDVQQDDAtl
 }
 ```
 
-Not that the same cert is being used for `HAPROXY_SSL_CERT` and `HAPROXY_SSL_CERT0` in both examples. `HAPROXY_SSL_CERT` will become the default cert and will be written out to `/etc/ssl/cert.pem`, the following `HAPROXY_SSL_CERT{0-100}` will be written out to `/etc/ssl/cert{1-100}.pem`.
+Note that the same cert is being used for `HAPROXY_SSL_CERT` and `HAPROXY_SSL_CERT0` in both examples. `HAPROXY_SSL_CERT` will become the default cert and will be written out to `/etc/ssl/cert.pem`, the following `HAPROXY_SSL_CERT{0-100}` will be written out to `/etc/ssl/cert{1-100}.pem`.
 
 # Reference the cert in a deployment
 
