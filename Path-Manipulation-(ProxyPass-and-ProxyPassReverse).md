@@ -1,15 +1,5 @@
 # Path Manipulation like ProxyPass and ProxyPassReverse in Apache httpd
 
-**NOTE** In marathon-lb 1.12.x it is necessary to also override `HAPROXY_0_HTTP_BACKEND_REVPROXY_GLUE` as follows:
-
-```json
-"HAPROXY_0_HTTP_BACKEND_REVPROXY_GLUE": "  acl hdr_location res.hdr(Location) -m found\n  rspirep \"^Location: (https?://{hostname}(:[0-9]+)?)?(/.*)\" \"Location:\\ {rootpath}\\3\" if hdr_location\n"
-```
-
-This has been fixed in [96b045f0](https://github.com/mesosphere/marathon-lb/commit/96b045f0fcc511781c75f079efcee76aadedd49f) and will be included in the next release.
-
-***
-
 Different applications can be deployed to serve up on different url paths. In the following deployments, a `root` app serves up content for `/` while an `api` app serves up content for `/api`:
 
 root.json
