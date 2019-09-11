@@ -25,7 +25,7 @@ If you're trying to run a TCP service which uses long-lived sockets through HAPr
   "id":"app",
   "labels":{
     "HAPROXY_GROUP":"external",
-    "HAPROXY_0_BACKEND_HEAD":"backend {backend}\n  balance {balance}\n  mode {mode}\n  timeout server 30m\n"
+    "HAPROXY_0_BACKEND_HEAD":"backend {backend}\n  balance {balance}\n  mode {mode}\n  timeout tunnel 30m\n"
   }
 }
 ```
