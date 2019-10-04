@@ -209,7 +209,7 @@ Location: http://my-redirect-handler.computers.com/
 
 ## Templates
 
-_(Pulled from https://docs.mesosphere.com/1.8/usage/service-discovery/marathon-lb/advanced/)_
+_(Pulled from https://docs.d2iq.com/mesosphere/dcos/services/marathon-lb/1.14/mlb-configuration/)_
 
 Marathon-LB has a templating feature for specifying custom HAProxy configuration parameters. Templates can be set either globally (for all apps), or on a per-app basis using labels. Let’s demonstrate an example of how to specify our own global template. Here’s the template we’ll use:
 
